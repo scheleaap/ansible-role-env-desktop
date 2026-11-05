@@ -19,7 +19,7 @@
     signed_by: "https://s3.eu-central-1.amazonaws.com/jetbrains-ppa/0xA6E8698A.pub.asc"
     suites: [any]
     components: [main]
-    architectures: amd64
+    architectures: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
 - name: "Ensure Spotify APT repo is present"
   become: true
   ansible.builtin.deb822_repository:
@@ -65,7 +65,7 @@
       -----END PGP PUBLIC KEY BLOCK-----
     suites: [stable]
     components: [non-free]
-    architectures: amd64
+    architectures: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
 - name: "Ensure Visual Studio Code APT repo is present"
   become: true
   ansible.builtin.deb822_repository:
@@ -75,7 +75,7 @@
     signed_by: "https://packages.microsoft.com/keys/microsoft.asc"
     suites: [stable]
     components: [main]
-    architectures: amd64
+    architectures: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
 # 2026-10-09 Disabled because no longer supported
 # - name: "Ensure Seafile APT repo is present"
 #   become: true
@@ -86,7 +86,7 @@
 #     signed_by: "https://linux-clients.seafile.com/seafile.asc"
 #     suites: [stable]
 #     components: [main]
-#     architectures: amd64
+#     architectures: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
 - name: "Ensure Signal APT repo is present"
   become: true
   ansible.builtin.deb822_repository:
@@ -96,4 +96,4 @@
     signed_by: "https://updates.signal.org/desktop/apt/keys.asc"
     suites: [xenial] # ["{{ ansible_distribution_release }}"]
     components: [main]
-    architectures: amd64
+    architectures: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
