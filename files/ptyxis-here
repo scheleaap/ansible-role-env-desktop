@@ -1,0 +1,2 @@
+#!/bin/sh
+exec ptyxis --new-window -d "$(pwd)"

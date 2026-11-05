@@ -1,0 +1,31 @@
+---
+- name: "Ensure ~/.config/doublecmd exists"
+  become: true
+  file:
+    path: /home/{{ env_common_username }}/.config/doublecmd
+    state: directory
+    owner: "{{ env_common_username }}"
+    group: "{{ env_common_username }}"
+    mode: 0755
+- name: "Symlink doublecmd.xml"
+  file:
+    src: /home/{{ env_common_username }}/dev/dev-notes/installation/doublecmd/doublecmd.xml
+    dest: /home/{{ env_common_username }}/.config/doublecmd/doublecmd.xml
+    state: link
+    # Set to true if we run into issues because a regular file already exists
+    force: false
+- name: "Ensure ~/.local/bin exists"
+  become: true
+  file:
+    path: /home/{{ env_common_username }}/.local/bin
+    state: directory
+    owner: "{{ env_common_username }}"
+    group: "{{ env_common_username }}"
+    mode: 0755
+- name: "Install ptyxis-here script"
+  copy:
+    src: ptyxis-here
+    dest: /home/{{ env_common_username }}/.local/bin/ptyxis-here
+    owner: "{{ env_common_username }}"
+    group: "{{ env_common_username }}"
+    mode: 0755
