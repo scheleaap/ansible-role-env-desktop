@@ -113,7 +113,7 @@
     key: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/{{ item.key }}"
     value: "{{ item.value }}"
   loop:
-    - { key: binding, value: "'F1'" }
+    - { key: binding, value: "'<Primary>F1'" }
     - { key: command, value: "'xdg-open /home/wout/Seafile/wout/help/Emoties.pdf'" }
     - { key: name, value: "'Noodkaart'" }
 - name: "Connect custom shortcuts"
