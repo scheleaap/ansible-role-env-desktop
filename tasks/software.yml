@@ -26,6 +26,7 @@
       - guvcview
       - inkscape
       - mtools
+      - python3-psutil # Needed by the Ansible community.general.dconf module
       - seafile-gui
       - signal-desktop
       - spotify-client

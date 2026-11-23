@@ -4,6 +4,7 @@
 - import_tasks: keyboard.yml
 - import_tasks: apt-repos.yml
 - import_tasks: software.yml
+- import_tasks: workrave.yml
 - import_tasks: git.yml
 - name: "Ensure ~/dev exists"
   become: true
