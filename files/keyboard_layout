@@ -24,4 +24,8 @@ xkb_symbols "basic" {
     key <KP6>  { [      Right,      KP_6                                   ] };
     key <KP2>  { [      Down,       KP_2                                   ] };
 
+    // ISO keyboards: make the extra <>| key next to the narrow left Shift act as Shift too
+    key <LSGT> { [      Shift_L                                            ] };
+    modifier_map Shift { <LSGT> };
+
 };
