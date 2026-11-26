@@ -1,4 +1,11 @@
 ---
+- name: "Enable the Workrave GNOME Shell extension"
+  ansible.builtin.shell: |
+    if ! gnome-extensions list --enabled | grep -qx workrave@workrave.org; then
+      gnome-extensions enable workrave@workrave.org && echo changed
+    fi
+  register: result
+  changed_when: "'changed' in result.stdout"
 - name: "Ensure Workrave settings are configured"
   community.general.dconf:
     key: "/org/workrave/{{ item.key }}"
@@ -18,7 +25,7 @@
     - { key: timers/rest-break/limit, value: "2700" } # Time between breaks
     - { key: timers/rest-break/auto-reset, value: "150" } # Break duration
     - { key: timers/rest-break/snooze, value: "300" } # Postpone time
-    - { key: gui/breaks/rest-break/ignorable-break, value: "false" } # Show postpone button
+    - { key: gui/breaks/rest-break/ignorable-break, value: "true" } # Show postpone button
     - { key: gui/breaks/rest-break/skippable-break, value: "true" } # Show skip button
     - { key: gui/breaks/rest-break/enable-shutdown, value: "false" } # Enable shutting down from rest screen
     # Daily limit
