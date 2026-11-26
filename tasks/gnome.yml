@@ -133,6 +133,28 @@
     key: /org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size
     value: "32"
 
+# Search
+
+- name: "Disable certain search providers"
+  community.general.dconf:
+    key: /org/gnome/desktop/search-providers/disabled
+    value: "['org.gnome.seahorse.Application.desktop', 'org.gnome.clocks.desktop']"
+- name: "Set the order of search results"
+  community.general.dconf:
+    key: /org/gnome/desktop/search-providers/sort-order
+    value: "['org.gnome.Settings.desktop', 'org.gnome.Contacts.desktop', 'org.gnome.Characters.desktop', 'org.gnome.Nautilus.desktop', 'snap-store_snap-store.desktop', 'org.gnome.Calculator.desktop']"
+- name: "Disable the App Center and Firefox search providers"
+  # The App Center and Web Search search providers are GNOME Shell extensions, not regular search providers
+  ansible.builtin.shell: |
+    if gnome-extensions list --enabled | grep -qx {{ item }}; then
+      gnome-extensions disable {{ item }} && echo changed
+    fi
+  loop:
+    - snapd-search-provider@canonical.com
+    - web-search-provider@ubuntu.com
+  register: result
+  changed_when: "'changed' in result.stdout"
+
 # Other
 
 - name: "Set number of workspaces to 2"
