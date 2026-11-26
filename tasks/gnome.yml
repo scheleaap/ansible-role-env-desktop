@@ -1,4 +1,6 @@
 ---
+# Shortcuts
+
 - name: "Switch windows forward with Alt-Tab"
   community.general.dconf:
     key: /org/gnome/desktop/wm/keybindings/switch-windows
@@ -49,10 +51,6 @@
   community.general.dconf:
     key: /org/gnome/desktop/wm/keybindings/switch-to-workspace-down
     value: "@as []"
-- name: "Set number of workspaces to 2"
-  community.general.dconf:
-    key: /org/gnome/desktop/wm/preferences/num-workspaces
-    value: "2"
 - name: "Disable Alt-F7 to move windows"
   community.general.dconf:
     key: /org/gnome/desktop/wm/keybindings/begin-move
@@ -61,14 +59,15 @@
   community.general.dconf:
     key: /org/gnome/desktop/wm/keybindings/begin-resize
     value: "@as []"
-- name: "Minimize window when clicking on the dock icon"
+# The next two used to come from Ubuntu's Tiling Assistant extension, which is disabled below
+- name: "Maximize windows with Super-Up"
   community.general.dconf:
-    key: /org/gnome/shell/extensions/dash-to-dock/click-action
-    value: "'minimize'"
-- name: "Do not show applications on other workspaces on the dock"
+    key: /org/gnome/desktop/wm/keybindings/maximize
+    value: "['<Super>Up']"
+- name: "Minimize windows with Super-Down"
   community.general.dconf:
-    key: /org/gnome/shell/extensions/dash-to-dock/isolate-workspaces
-    value: "true"
+    key: /org/gnome/desktop/wm/keybindings/minimize
+    value: "['<Super>Down']"
 - name: "Mute the microphone with Super-M"
   community.general.dconf:
     key: /org/gnome/settings-daemon/plugins/media-keys/mic-mute
@@ -94,20 +93,10 @@
   community.general.dconf:
     key: /org/gnome/shell/keybindings/toggle-message-tray
     value: "['<Super>v']"
-- name: "Do not show icon emblems"
+- name: "Connect custom shortcuts"
   community.general.dconf:
-    key: /org/gnome/shell/extensions/dash-to-dock/show-icons-emblems
-    value: "false"
-- name: "Do not show the Applications icon"
-  community.general.dconf:
-    key: /org/gnome/shell/extensions/dash-to-dock/show-show-apps-button
-    value: "false"
-- name: "Do not show the Trash icon"
-  community.general.dconf:
-    key: /org/gnome/shell/extensions/dash-to-dock/show-trash
-    value: "false"
-
-# Special
+    key: /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
+    value: "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
 - name: "Noodkaart"
   community.general.dconf:
     key: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/{{ item.key }}"
@@ -116,7 +105,62 @@
     - { key: binding, value: "'<Primary>F1'" }
     - { key: command, value: "'xdg-open /home/wout/Seafile/wout/help/Emoties.pdf'" }
     - { key: name, value: "'Noodkaart'" }
-- name: "Connect custom shortcuts"
+
+# Dock
+
+- name: "Do not show icon emblems"
   community.general.dconf:
-    key: /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
-    value: "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
+    key: /org/gnome/shell/extensions/dash-to-dock/show-icons-emblems
+    value: "false"
+- name: "Minimize window when clicking on the dock icon"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/dash-to-dock/click-action
+    value: "'minimize'"
+- name: "Do not show applications on other workspaces on the dock"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/dash-to-dock/isolate-workspaces
+    value: "true"
+- name: "Do not show the Applications icon in the dock"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/dash-to-dock/show-show-apps-button
+    value: "false"
+- name: "Do not show the Trash icon on the dock"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/dash-to-dock/show-trash
+    value: "false"
+- name: "Set the dock icon size to 32"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size
+    value: "32"
+
+# Other
+
+- name: "Set number of workspaces to 2"
+  community.general.dconf:
+    key: /org/gnome/desktop/wm/preferences/num-workspaces
+    value: "2"
+- name: "Do not show the home folder on the desktop"
+  community.general.dconf:
+    key: /org/gnome/shell/extensions/ding/show-home
+    value: "false"
+- name: "Always show the accessibility menu"
+  community.general.dconf:
+    key: /org/gnome/desktop/a11y/always-show-universal-access-status
+    value: "true"
+- name: "Enable night light"
+  community.general.dconf:
+    key: /org/gnome/settings-daemon/plugins/color/night-light-enabled
+    value: "true"
+- name: "Disable built-in scaling for legacy apps"
+  community.general.dconf:
+    key: /org/gnome/mutter/wayland/xwayland-scaling-factor
+    # 0.0 means the setting "Built-in scaling for Legacy Apps" is on; 1.0 means off (yes, it's confusing).
+    # Takes effect after logging out.
+    value: "1.0"
+- name: "Disable Ubuntu's enhanced tiling"
+  ansible.builtin.shell: |
+    if gnome-extensions list --enabled | grep -qx tiling-assistant@ubuntu.com; then
+      gnome-extensions disable tiling-assistant@ubuntu.com && echo changed
+    fi
+  register: result
+  changed_when: "'changed' in result.stdout"
