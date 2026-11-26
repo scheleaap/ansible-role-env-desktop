@@ -21,6 +21,7 @@
     version: master
     update: false # Leave an existing clone alone
 - import_tasks: doublecmd.yml
+- import_tasks: terminal.yml
 - name: "Ensure crash report popups are disabled"
   become: true
   lineinfile:

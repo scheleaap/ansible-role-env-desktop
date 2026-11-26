@@ -17,6 +17,7 @@
       - doublecmd-gtk
       - exfatprogs
       - fonts-roboto
+      - ghostty
       - gimp
       - gitg
       - gnome-shell-extensions
