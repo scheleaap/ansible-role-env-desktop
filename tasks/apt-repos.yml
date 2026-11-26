@@ -20,6 +20,15 @@
     suites: [any]
     components: [main]
     architectures: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+# The spotify-client postinst script only looks for existing repos in *.list files, so it doesn't see
+# spotify.sources and writes a duplicate spotify.list on every install/upgrade. An (empty) spotify.list
+# is its documented opt-out.
+- name: "Ensure Spotify postinst does not add its own APT repo"
+  become: true
+  copy:
+    dest: /etc/apt/sources.list.d/spotify.list
+    content: ""
+    mode: 0644
 - name: "Ensure Spotify APT repo is present"
   become: true
   ansible.builtin.deb822_repository:
