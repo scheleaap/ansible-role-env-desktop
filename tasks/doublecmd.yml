@@ -9,7 +9,7 @@
     mode: 0755
 - name: "Symlink doublecmd.xml"
   file:
-    src: /home/{{ env_common_username }}/dev/dev-notes/installation/doublecmd/doublecmd.xml
+    src: /home/{{ env_common_username }}/dev/dev-notes/config/doublecmd/doublecmd.xml
     dest: /home/{{ env_common_username }}/.config/doublecmd/doublecmd.xml
     state: link
     # Set to true if we run into issues because a regular file already exists
