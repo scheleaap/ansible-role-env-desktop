@@ -1,5 +1,10 @@
-# Logitech MX Keys for Mac (ISO) swaps the keys left of "1" and right of left Shift.
-# Swap them back. Matches the keyboard via the Unifying receiver (USB) only.
+# Logitech MX Keys for Mac (ISO). Matches the keyboard via the Unifying receiver (USB) only.
+# - The keyboard swaps the keys left of "1" and right of left Shift. Swap them back.
+# - Remap Option and Cmd to get the PC order and behavior (Super, Alt, space, AltGr, Super).
 evdev:input:b0003v046Dp4092*
  KEYBOARD_KEY_70035=102nd
  KEYBOARD_KEY_70064=grave
+ KEYBOARD_KEY_700e2=leftmeta
+ KEYBOARD_KEY_700e3=leftalt
+ KEYBOARD_KEY_700e6=rightmeta
+ KEYBOARD_KEY_700e7=rightalt
