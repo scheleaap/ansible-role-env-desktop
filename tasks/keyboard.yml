@@ -7,6 +7,7 @@
     #group: "{{ env_common_username }}"
 
 # Arrow keys and numpad
+
 - name: "Make the arrow keys work in tree views (GTK 2)"
   blockinfile:
     dest: /home/{{ env_common_username }}/.gtkrc-2.0
@@ -64,6 +65,7 @@
     line: XKBOPTIONS="numpad:microsoft"
 
 # Custom keyboard layout
+
 - name: "Ensure /etc/xkb subdirectories exist"
   become: true
   file:
@@ -97,3 +99,15 @@
   file:
     path: /usr/share/X11/xkb/symbols/wout
     state: absent
+
+# Mac keyboards
+
+- name: "Fix swapped ISO keys on the Logitech MX Keys for Mac"
+  become: true
+  copy:
+    src: 90-mx-keys-mac.hwdb
+    dest: /etc/udev/hwdb.d/90-mx-keys-mac.hwdb
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "Reload hwdb"

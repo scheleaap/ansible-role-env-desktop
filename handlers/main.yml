@@ -1,0 +1,9 @@
+---
+- name: "Update hwdb"
+  become: true
+  command: systemd-hwdb update
+  listen: "Reload hwdb"
+- name: "Retrigger udev keyboard rules"
+  become: true
+  command: udevadm trigger --subsystem-match=input --action=change
+  listen: "Reload hwdb"
