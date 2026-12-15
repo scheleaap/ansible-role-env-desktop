@@ -16,10 +16,18 @@
     mode: 0755
 - name: "Check out the notes repository"
   git:
-    repo: https://scheleaap@github.com/scheleaap/dev-notes.git
+    repo: https://github.com/scheleaap/dev-notes.git
     dest: /home/{{ env_common_username }}/dev/dev-notes
     version: master
     update: false # Leave an existing clone alone
+- name: "Configure the notes repository"
+  git_config:
+    repo: /home/{{ env_common_username }}/dev/dev-notes
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    scope: local
+  with_items:
+    - { name: "remote.origin.pushurl", value: "git@github.com:scheleaap/dev-notes.git" }
 - import_tasks: doublecmd.yml
 - import_tasks: terminal.yml
 - name: "Ensure crash report popups are disabled"
