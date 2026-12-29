@@ -51,7 +51,7 @@
       }
       GtkTreeView
       {
-        gtk-key-bindings: GtkBindingTreeView;
+        -gtk-key-bindings: GtkBindingTreeView;
       }
 - name: "Make the numpad work like the way it works on Windows"
   become: true
